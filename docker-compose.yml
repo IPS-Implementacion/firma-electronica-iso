@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  firmaec-servicios:
+    build: .
+    image: firmaec-wildfly:latest
+    container_name: firmaec-servicios
+    ports:
+      - "${PORT:-8080}:8080"
+      - "${MANAGEMENT_PORT:-9990}:9990"
+    environment:
+      - DB_HOST=${DB_HOST}
+      - DB_PORT=${DB_PORT:-5432}
+      - DB_NAME=${DB_NAME}
+      - DB_USER=${DB_USER}
+      - DB_PASS=${DB_PASS}
+      - SERVICIO_URL=${SERVICIO_URL}
+    restart: unless-stopped
